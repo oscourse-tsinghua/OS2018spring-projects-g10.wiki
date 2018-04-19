@@ -14,4 +14,8 @@
 ```
 六个测试程序。
 
-##
+## test_waldisk.py
+
+这个程序是用来测试WAL Layer的。总体上，使用python的unittest框架来自动执行以test开头的两个程序。
+
+`test_idempotent_recovery`函数：测试r(f(x, b), 0) = r(x, 0)。这个函数首先创建了一个`Machine`对象，这个类是在`yggdrasil/diskspec.py`中定义的。
