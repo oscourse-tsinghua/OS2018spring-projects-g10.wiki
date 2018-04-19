@@ -24,3 +24,5 @@
 2. 得到未crash恢复之后的磁盘状态x
 3. 得到crash恢复之后的磁盘状态y
 4. 检验x == y
+
+`test_atomic`函数：证明Th 5，也即crash之后再恢复的状态为crash之前的状态或者已经执行过crash时的操作的状态。
