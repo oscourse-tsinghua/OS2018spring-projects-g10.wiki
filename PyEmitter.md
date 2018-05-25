@@ -29,3 +29,20 @@
     4. emitStructType(const llvm::StructType &type);
     5. emitFunction(llvm::Function &func);
     6. emitGlobalVariable(const llvm::GlobalVariable &type);
+* function quoto(string) add quotes to a string
+* function nameType(llvm::Value) return "itypes.parse_type(ctx," + the Value's type + ")"
+* function getPrintingName(llvm::Value, bool, llvm::Module) return the name of this llvm::Value
+* MetadataVisitor is a subclass of llvm::InstVisitor<MetadataVisitor>
+* Constructed by MetadataVisitor(llvm::Module, bool) the Module to visit and recursive or not
+* Four methods:
+    1. addMDNode(llvm::MDNode) add this MDNode to the set of meta data nodes; if recursive also add its operands
+    2. visitFunction(llvm::Function) add all metadata attached to the function
+    3. visitInstruction(llvm::Instruction) add all metadata attached to the instruction
+    4. getMetaData(void) get the list of identifier, metadata pairs
+* PyInstVisitor is a subclass of llvm::InstVisitor<PyInstVisitor>
+* Constructed by PyInstVisitor(PyEmitter, llvm::Module) 
+* 32 functions:
+    1. genPyCallFromInstruction(bool, string, T, kwargs_t)
+    2. genPyCall(string, args_t, kwargs_t) together with _genPyCall(stringm, args_t, kwargs_t) generate a function call "irpy."+string(ctx, args, kwargs)
+    3. name(llvm::Value) get the name of Value
+    4. get(llvm::Value) if Value is an instruction, it returns ctx.stack["name(i)"]; if Value is a constant, it returns visitConstant(Value); if Value is am Argument, it returns ctx.stack["name(i)"]; if Value is an InlineAsm, it returns python function call asm + asmstring with quote.
