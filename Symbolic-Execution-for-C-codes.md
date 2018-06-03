@@ -12,4 +12,4 @@
 >>> model.evaluate(y)
 ```
 
-Execute these lines in yggdrasil/yggdrasil
+Execute these lines in yggdrasil/yggdrasil.
